@@ -1,0 +1,31 @@
+[package]
+name = "kosh-driver-sqlite"
+version = "0.6.2"
+description = "SQLite adapter for Kosh"
+edition = "2024"
+authors = ["Amit Anand"]
+license = "Apache-2.0"
+repository = "https://github.com/koshdb/driver-sqlite"
+publish = false
+
+[dependencies]
+database-domain = { git = "https://github.com/koshdb/drivers", rev = "8c46a0adecee861d50efb14f82a1d0bc1b1739ca" }
+database-drivers = { git = "https://github.com/koshdb/drivers", rev = "8c46a0adecee861d50efb14f82a1d0bc1b1739ca", default-features = false }
+anyhow = "1"
+async-trait = "0.1"
+parking_lot = "0.12"
+serde = { version = "1", features = ["derive", "rc"] }
+serde_json = "1"
+tokio = { version = "1", features = ["rt-multi-thread", "net", "io-util", "io-std", "time", "sync", "macros", "process"] }
+rusqlite = { version = "0.43", features = ["hooks", "bundled", "chrono", "serde_json", "uuid", "column_decltype"] }
+
+[profile.release]
+opt-level = "z"
+lto = "fat"
+codegen-units = 1
+strip = "symbols"
+panic = "abort"
+
+[profile.dev]
+debug = 0
+incremental = false
